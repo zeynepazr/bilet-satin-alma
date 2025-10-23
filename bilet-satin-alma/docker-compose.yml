@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  bilet-platformu:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./database:/var/www/html/database
+      - ./public:/var/www/html/public
+      - ./config:/var/www/html/config
+      - ./templates:/var/www/html/templates
+      - ./api:/var/www/html/api
+      - ./lib:/var/www/html/lib
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+    restart: unless-stopped
